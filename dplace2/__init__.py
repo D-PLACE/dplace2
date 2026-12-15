@@ -47,9 +47,8 @@ class DplaceCtxFactoryQuery(CtxFactoryQuery):
             return query.options(joinedload(models.Societyset.societies))
         if model == common.Parameter:
             return query.options(
-                joinedload(common.Parameter.domain),
                 joinedload(common.Parameter.valuesets).joinedload(common.ValueSet.values),
-                joinedload(common.Parameter.valuesets, common.ValueSet.language),
+                joinedload(common.Parameter.valuesets).joinedload(common.ValueSet.language),
             )
         return query
 

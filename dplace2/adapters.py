@@ -35,8 +35,7 @@ class GeoJsonVariable(GeoJsonParameter):
                 .options(
                     joinedload(common.ValueSet.values).joinedload(common.Value.domainelement),
                     joinedload(common.ValueSet.language),
-                )\
-                .distinct()
+                )
         return self.get_query(ctx, req)
 
     def feature_properties(self, ctx, req, valueset):
