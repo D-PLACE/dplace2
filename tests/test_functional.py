@@ -51,3 +51,5 @@ def test_redirects(app):
     app.get('/team', status=301)
     app.get('/publication', status=301)
     app.get('/variable_on_tree?phylogeny=bouckaert_et_al2018&parameter=SCCS1', status=302)
+    app.get('/variable_on_tree?parameter=EA201&phylogeny=glottolog_eski1264', status=302)
+

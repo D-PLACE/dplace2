@@ -8,7 +8,7 @@ from dplace2 import models
 def variable_on_tree(req):
     try:
         return HTTPFound(req.resource_url(
-            models.DplacePhylogeny.get(req.params['phylogeny']),
+            models.DplacePhylogeny.get(req.params['phylogeny'].replace('glottolog_', '')),
             _query=[('parameter', pid) for pid in req.params.getall('parameter')]))
     except KeyError:
         return HTTPNotFound()
